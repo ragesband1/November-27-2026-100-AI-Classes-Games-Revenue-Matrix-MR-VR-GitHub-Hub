@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>100 AI Classes & Games Revenue Matrix — MR/VR & GitHub Hub</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Orbitron / JetBrains Mono for Cyberpunk precision -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Three.js for 3D / MR / VR spatial preview & inspection -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    /* =========================================================================
+       CYBERPUNK / NEON DESIGN SYSTEM & ANIMATIONS (2s EASE GLOWS & BLINKING BORDERS)
+       ========================================================================= */
+    :root {
+      --bg-void: #05070e;
+      --bg-panel: rgba(11, 16, 32, 0.88);
+      --bg-card: rgba(16, 23, 46, 0.82);
+      --neon-cyan: #00f5ff;
+      --neon-pink: #ff2a85;
+      --neon-purple: #a855f7;
+      --neon-lime: #39ff14;
+      --neon-amber: #ffbe0b;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(0, 245, 255, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(255, 42, 133, 0.08), transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(168, 85, 247, 0.09), transparent 45%),
+        linear-gradient(rgba(0, 245, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 245, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    }
+
+    .font-cyber {
+      font-family: 'Orbitron', 'Inter', sans-serif;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* 2s Ease Neon Glow Transitions */
+    .neon-glow-cyan {
+      box-shadow: 0 0 12px rgba(0, 245, 255, 0.25), inset 0 0 8px rgba(0, 245, 255, 0.12);
+      transition: box-shadow 2s ease, border-color 2s ease, transform 0.3s ease, background-color 0.4s ease;
+    }
+
+    .neon-glow-cyan:hover {
+      box-shadow: 0 0 26px rgba(0, 245, 255, 0.6), inset 0 0 14px rgba(0, 245, 255, 0.25);
+    }
+
+    .neon-glow-pink {
+      box-shadow: 0 0 14px rgba(255, 42, 133, 0.3), inset 0 0 8px rgba(255, 42, 133, 0.14);
+      transition: box-shadow 2s ease, border-color 2s ease, transform 0.3s ease;
+    }
+
+    .neon-glow-pink:hover {
+      box-shadow: 0 0 28px rgba(255, 42, 133, 0.65), inset 0 0 16px rgba(255, 42, 133, 0.28);
+    }
+
+    /* Blinking Neon Border Keyframe */
+    @keyframes blinkNeonBorder {
+      0%, 100% {
+        border-color: rgba(0, 245, 255, 0.95);
+        box-shadow: 0 0 14px rgba(0, 245, 255, 0.55), inset 0 0 8px rgba(0, 245, 255, 0.2);
+      }
+      50% {
+        border-color: rgba(255, 42, 133, 0.95);
+        box-shadow: 0 0 18px rgba(255, 42, 133, 0.55), inset 0 0 8px rgba(255, 42, 133, 0.2);
+      }
+    }
+
+    .blink-neon-border {
+      border-width: 1.5px;
+      border-style: solid;
+      animation: blinkNeonBorder 2.4s ease-in-out infinite;
+    }
+
+    /* Rainbow Color-Cycling Buttons */
+    @keyframes rainbowCycle {
+      0%   { background-position: 0% 50%; filter: drop-shadow(0 0 8px rgba(0, 245, 255, 0.45)); }
+      25%  { background-position: 50% 50%; filter: drop-shadow(0 0 10px rgba(168, 85, 247, 0.5)); }
+      50%  { background-position: 100% 50%; filter: drop-shadow(0 0 10px rgba(255, 42, 133, 0.5)); }
+      75%  { background-position: 50% 100%; filter: drop-shadow(0 0 10px rgba(57, 255, 20, 0.45)); }
+      100% { background-position: 0% 50%; filter: drop-shadow(0 0 8px rgba(0, 245, 255, 0.45)); }
+    }
+
+    .btn-rainbow {
+      background: linear-gradient(120deg, #ff2a85, #ffbe0b, #39ff14, #00f5ff, #a855f7, #ff2a85);
+      background-size: 300% 300%;
+      animation: rainbowCycle 5s ease infinite;
+      color: #05070e;
+      font-weight: 800;
+      transition: transform 0.2s ease, box-shadow 2s ease;
+    }
+
+    .btn-rainbow:hover {
+      transform: translateY(-1px) scale(1.02);
+      box-shadow: 0 0 22px rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-rainbow:active {
+      transform: scale(0.98);
+    }
+
+    /* Subtle pulse for active audio/voice/MR */
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+
+    .pulse-dot {
+      animation: pulseDot 1.6s ease-in-out infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070b16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #00f5ff, #a855f7);
+      border-radius: 9999px;
+    }
+
+    /* 3D Canvas Container */
+    #xrCanvasWrap {
+      position: relative;
+      width: 100%;
+      height: 300px;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #0e1733 0%, #050811 100%);
+    }
+
+    @media (min-width: 768px) {
+      #xrCanvasWrap {
+        height: 340px;
+      }
+    }
+
+    #xrCanvasWrap canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+
+    #xrCanvasWrap canvas:active {
+      cursor: grabbing;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-cyan-400 selection:text-slate-950">
+
+  <!-- =======================================================================
+       TOP COMMAND HEADER & LIVE TELEMETRY BAR
+       ======================================================================= -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-slate-950/85 border-b border-cyan-500/30 neon-glow-cyan">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <!-- Brand Title -->
+      <div class="flex items-start sm:items-center gap-3">
+        <div class="w-11 h-11 rounded-xl blink-neon-border bg-slate-900 flex items-center justify-center shrink-0">
+          <span class="font-cyber text-lg font-black text-cyan-300">100</span>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="font-cyber text-base sm:text-xl font-extrabold tracking-wide bg-gradient-to-r from-cyan-300 via-fuchsia-400 to-amber-300 bg-clip-text text-transparent">
+              100 AI CLASSES &amp; GAMES REVENUE MATRIX
+            </h1>
+            <span class="text-[11px] font-mono-tech px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/40">
+              GITHUB PAGES READY
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 mt-0.5">
+            AI Voices &bull; Web Audio SFX &bull; Three.js MR/VR Stage &bull; Game Payouts &amp; Direct AI Links
+          </p>
+        </div>
+      </div>
+
+      <!-- Live Clock, Auto-Save & Quick Action Controls -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+        <div class="px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs font-mono-tech flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-cyan-400 pulse-dot"></span>
+          <span id="liveClock">--:--:--</span>
+          <span class="text-slate-500">|</span>
+          <span id="lastSavedLabel" class="text-emerald-300">Saved: Init</span>
+        </div>
+
+        <button id="btnToggleVoice" type="button" onclick="toggleVoiceEnabled()"
+          class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-cyan-400/50 text-cyan-200 hover:bg-cyan-500/15 transition flex items-center gap-1.5 cursor-pointer">
+          <span id="voiceIcon">🔊</span>
+          <span id="voiceLabel">AI Voice: ON</span>
+        </button>
+
+        <button id="btnToggleSfx" type="button" onclick="toggleSfxEnabled()"
+          class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-fuchsia-400/50 text-fuchsia-200 hover:bg-fuchsia-500/15 transition flex items-center gap-1.5 cursor-pointer">
+          <span id="sfxIcon">🎛️</span>
+          <span id="sfxLabel">SFX: ON</span>
+        </button>
+
+        <button type="button" onclick="openModal('guideModal')"
+          class="btn-rainbow px-3.5 py-2 rounded-xl text-xs font-extrabold cursor-pointer">
+          🚀 GitHub Upload &amp; Payout Guide
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       3-SECOND COUNTDOWN RESTORATION BANNER (SHOWN ON RESET / UNSAVED SNAPSHOT)
+       ======================================================================= -->
+  <div id="restoreCountdownBanner" class="hidden max-w-7xl mx-auto px-3 sm:px-6 mt-3">
+    <div class="p-3.5 rounded-2xl blink-neon-border bg-amber-950/75 backdrop-blur-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-300/60 flex items-center justify-center font-cyber text-lg font-black text-amber-300" id="countdownNumber">
+          3
+        </div>
+        <div>
+          <p class="text-xs sm:text-sm font-bold text-amber-200" id="restoreBannerTitle">
+            Snapshot Change Detected — Auto-Restore Countdown Active
+          </p>
+          <p class="text-xs text-amber-100/80" id="restoreBannerDesc">
+            Previous state will automatically restore in 3 seconds unless you keep changes or restore immediately.
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="restoreFromSnapshotNow()"
+          class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-400 text-slate-950 hover:bg-amber-300 transition cursor-pointer">
+          Restore Previous Now
+        </button>
+        <button type="button" onclick="keepCurrentChanges()"
+          class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-cyan-200 border border-cyan-400/50 hover:bg-cyan-500/15 transition cursor-pointer">
+          Keep New State
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MAIN CONTAINER
+       ======================================================================= -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-5 space-y-6">
+
+    <!-- KPI SUMMARY CARDS -->
+    <section aria-label="Revenue & Matrix Metrics" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="p-4 rounded-2xl bg-slate-900/80 border border-cyan-500/35 neon-glow-cyan">
+        <div class="text-[11px] uppercase tracking-wider text-cyan-300 font-semibold">Total AI Classes</div>
+        <div class="mt-1 flex items-baseline justify-between">
+          <span class="font-cyber text-2xl sm:text-3xl font-black text-white" id="kpiTotalClasses">100</span>
+          <span class="text-xs font-mono-tech text-cyan-300" id="kpiFilteredCount">100 shown</span>
+        </div>
+        <p class="text-[11px] text-slate-400 mt-1">Text-to-Game, LLM, Vision, Audio, MR/VR &amp; Agents</p>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-slate-900/80 border border-fuchsia-500/35 neon-glow-pink">
+        <div class="text-[11px] uppercase tracking-wider text-fuchsia-300 font-semibold">Est. Monthly AI Payouts</div>
+        <div class="mt-1 flex items-baseline justify-between">
+          <span class="font-cyber text-2xl sm:text-3xl font-black text-emerald-300" id="kpiEstAiMonthly">$0</span>
+          <span class="text-[11px] font-mono-tech text-fuchsia-300">Illustrative/Editable</span>
+        </div>
+        <p class="text-[11px] text-slate-400 mt-1">Sum of editable row payout estimates (USD/mo)</p>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-slate-900/80 border border-purple-500/35 neon-glow-cyan">
+        <div class="text-[11px] uppercase tracking-wider text-purple-300 font-semibold">My Games &amp; GitHub Earnings</div>
+        <div class="mt-1 flex items-baseline justify-between">
+          <span class="font-cyber text-2xl sm:text-3xl font-black text-amber-300" id="kpiGamesEarnings">$0.00</span>
+          <span class="text-xs font-mono-tech text-purple-300" id="kpiGamesCount">0 games</span>
+        </div>
+        <p class="text-[11px] text-slate-400 mt-1">Logged browser/GitHub Pages game payouts</p>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-slate-900/80 border border-emerald-500/35 neon-glow-cyan">
+        <div class="text-[11px] uppercase tracking-wider text-emerald-300 font-semibold">Links Visited &amp; Locked</div>
+        <div class="mt-1 flex items-baseline justify-between">
+          <span class="font-cyber text-2xl sm:text-3xl font-black text-cyan-300" id="kpiVisitsCount">0</span>
+          <span class="text-xs font-mono-tech text-rose-300" id="kpiLockedCount">0 locked</span>
+        </div>
+        <p class="text-[11px] text-slate-400 mt-1">Clicked AI links &amp; lock-protected classes</p>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         INTERACTIVE MR (MIXED REALITY) & VR (VIRTUAL REALITY) 3D STAGE
+         ===================================================================== -->
+    <section aria-label="Interactive MR and VR Spatial Stage" class="p-4 sm:p-5 rounded-2xl blink-neon-border bg-slate-950/85 backdrop-blur-xl">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 mb-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-tech font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">
+              WEBXR + THREE.JS
+            </span>
+            <h2 class="font-cyber text-base sm:text-lg font-bold text-white">
+              Interactive MR &amp; VR Spatial AI Node Stage
+            </h2>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">
+            Drag to orbit 3D spatial AI core, toggle VR/MR mode, test WebXR headset support, or speak the active AI class aloud.
+          </p>
+        </div>
+
+        <!-- MR / VR & Voice Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="setStageMode('3D')" id="modeBtn3D"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-cyan-500 text-slate-950 transition cursor-pointer">
+            🌐 3D Preview
+          </button>
+          <button type="button" onclick="setStageMode('MR')" id="modeBtnMR"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-fuchsia-300 border border-fuchsia-400/40 hover:bg-fuchsia-500/15 transition cursor-pointer">
+            👓 MR Passthrough Grid
+          </button>
+          <button type="button" onclick="setStageMode('VR')" id="modeBtnVR"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-purple-300 border border-purple-400/40 hover:bg-purple-500/15 transition cursor-pointer">
+            🥽 VR Horizon Dome
+          </button>
+          <button type="button" onclick="launchWebXrSession('immersive-vr')"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600/80 text-white border border-indigo-300/40 hover:bg-indigo-500 transition cursor-pointer">
+            Test WebXR VR
+          </button>
+          <button type="button" onclick="launchWebXrSession('immersive-ar')"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-teal-600/80 text-white border border-teal-300/40 hover:bg-teal-500 transition cursor-pointer">
+            Test WebXR MR/AR
+          </button>
+          <button type="button" onclick="speakSelectedClass()"
+            class="btn-rainbow px-3.5 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer">
+            🗣️ Speak Active Class
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        <!-- 3D / MR / VR Canvas -->
+        <div class="lg:col-span-7 flex flex-col">
+          <div id="xrCanvasWrap" class="border border-cyan-500/35">
+            <canvas id="threeXrCanvas"></canvas>
+            <!-- HUD Overlay inside Canvas -->
+            <div class="pointer-events-none absolute top-3 left-3 right-3 flex items-center justify-between text-[11px] font-mono-tech">
+              <span id="xrModeBadge" class="px-2.5 py-1 rounded-lg bg-slate-950/80 text-cyan-300 border border-cyan-400/40">
+                MODE: 3D SPATIAL STAGE
+              </span>
+              <span id="xrCapabilityBadge" class="px-2.5 py-1 rounded-lg bg-slate-950/80 text-amber-300 border border-amber-400/40">
+                WebXR: Checking...
+              </span>
+            </div>
+            <div class="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] font-mono-tech text-slate-300 bg-slate-950/75 px-3 py-1.5 rounded-lg border border-slate-700/70">
+              <span id="xrStatusText">Drag canvas to rotate &bull; Select any AI row to inspect</span>
+              <span id="xrFpsCounter" class="text-emerald-300">60 FPS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active AI Class Spatial Inspector -->
+        <div class="lg:col-span-5 p-4 rounded-2xl bg-slate-900/90 border border-fuchsia-500/35 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-mono-tech uppercase tracking-wider text-fuchsia-300" id="inspectedIdBadge">
+                CLASS #01 &bull; CATEGORY
+              </span>
+              <span class="text-xs font-mono-tech px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-400/30" id="inspectedPayBadge">
+                $0/mo
+              </span>
+            </div>
+            <h3 class="font-cyber text-lg font-bold text-white mt-1.5" id="inspectedTitle">
+              Text-to-Game 2D Engine AI
+            </h3>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed" id="inspectedDesc">
+              Generates playable 2D arcade, platformer, and puzzle logic ready for GitHub Pages deployment.
+            </p>
+            <div class="mt-3 p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 text-xs space-y-1">
+              <div class="text-slate-400">
+                Featured Tool: <span class="text-cyan-300 font-semibold" id="inspectedToolName">Tool Name</span>
+              </div>
+              <div class="text-slate-400 truncate">
+                Link: <span class="text-fuchsia-300 font-mono-tech" id="inspectedUrlText">https://example.com</span>
+              </div>
+              <div class="text-slate-400">
+                Payout Model: <span class="text-amber-300" id="inspectedModelText">Game Revenue / Affiliate</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-800 flex flex-wrap items-center gap-2">
+            <a id="inspectedExternalLink" href="https://itch.io" target="_blank" rel="noopener noreferrer"
+              onclick="handleExternalLinkClick(currentSelectedClassId)"
+              class="btn-rainbow flex-1 text-center px-3.5 py-2.5 rounded-xl text-xs font-extrabold cursor-pointer">
+              🔗 Open AI Link &amp; Track Visit
+            </a>
+            <button type="button" onclick="playPulseEffect('mr')"
+              class="px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-800 text-cyan-200 border border-cyan-400/40 hover:bg-cyan-500/15 transition cursor-pointer">
+              📡 MR Pulse
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         MY GAMES & GITHUB PAGES REVENUE TRACKER
+         ===================================================================== -->
+    <section aria-label="My Games and GitHub Pages Revenue Tracker" class="p-4 sm:p-5 rounded-2xl bg-slate-900/85 border border-purple-500/40 neon-glow-cyan">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+        <div>
+          <h2 class="font-cyber text-base sm:text-lg font-bold text-white flex items-center gap-2">
+            <span>🎮 My Games &amp; GitHub Pages Payout Ledger</span>
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">
+            Add your own browser games, link your GitHub Pages URLs (like <span class="font-mono-tech text-cyan-300">https://yourname.github.io/game/</span>), and record earnings from ads, tips, sponsors, or game sales.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="speakGamesSummary()"
+            class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 text-amber-200 border border-amber-400/40 hover:bg-amber-500/15 transition cursor-pointer">
+            🗣️ Announce Game Pay
+          </button>
+          <button type="button" onclick="openModal('addGameModal')"
+            class="btn-rainbow px-3.5 py-2 rounded-xl text-xs font-extrabold cursor-pointer">
+            + Add Game &amp; Payout
+          </button>
+        </div>
+      </div>
+
+      <!-- Games Table -->
+      <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/75">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-slate-800 text-[11px] uppercase tracking-wider text-cyan-300 bg-slate-900/90">
+              <th class="py-3 px-3">Game Title</th>
+              <th class="py-3 px-3">AI Class Used</th>
+              <th class="py-3 px-3">GitHub / Play Link</th>
+              <th class="py-3 px-3">Payout Source</th>
+              <th class="py-3 px-3 text-right">Earnings (USD)</th>
+              <th class="py-3 px-3 text-center">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="gamesTableBody" class="divide-y divide-slate-800/80">
+            <!-- Populated dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         100 AI CLASSES MATRIX — SEARCH, FILTERS, EXPORT & RESET
+         ===================================================================== -->
+    <section aria-label="100 AI Classes Table" class="p-4 sm:p-5 rounded-2xl bg-slate-900/85 border border-cyan-500/40 neon-glow-cyan">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 mb-4">
+        <div>
+          <h2 class="font-cyber text-base sm:text-lg font-bold text-white">
+            📋 100 AI Classes Directory, Payouts &amp; Direct Links
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">
+            Click any AI link button to visit &amp; log a visit, edit payouts inline, lock rows to protect them, or trigger AI Voice + MR/VR inspection.
+          </p>
+        </div>
+
+        <!-- Export / Import / Snapshot Reset Buttons -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="exportMatrixJson()"
+            class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 text-cyan-200 border border-cyan-400/40 hover:bg-cyan-500/15 transition cursor-pointer">
+            ⬇️ Export JSON
+          </button>
+          <button type="button" onclick="exportMatrixCsv()"
+            class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 text-emerald-200 border border-emerald-400/40 hover:bg-emerald-500/15 transition cursor-pointer">
+            📊 Export CSV
+          </button>
+          <button type="button" onclick="triggerResetWithCountdown()"
+            class="px-3 py-2 rounded-xl text-xs font-bold bg-rose-950/70 text-rose-200 border border-rose-400/50 hover:bg-rose-800/50 transition cursor-pointer">
+            ↺ Reset Defaults (3s Restore)
+          </button>
+        </div>
+      </div>
+
+      <!-- Search & Filter Controls -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+        <div class="lg:col-span-2">
+          <label for="searchInput" class="sr-only">Search 100 AI Classes</label>
+          <input id="searchInput" type="text" oninput="renderAiTable()"
+            placeholder="Search AI class #, name, tool title, game niche, or payout model..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-slate-700 focus:border-cyan-400 focus:outline-none text-xs sm:text-sm text-white placeholder-slate-500" />
+        </div>
+
+        <div>
+          <label for="categoryFilter" class="sr-only">Filter by AI Category</label>
+          <select id="categoryFilter" onchange="renderAiTable()"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-slate-700 focus:border-cyan-400 focus:outline-none text-xs sm:text-sm text-white cursor-pointer">
+            <option value="ALL">All 100 AI Classes (Categories)</option>
+            <option value="Game Gen">Game Gen &amp; Interactive Worlds</option>
+            <option value="LLM & Agents">LLM Chat &amp; Autonomous Agents</option>
+            <option value="Image & Art">Diffusion Image &amp; Game Assets</option>
+            <option value="Video & Avatar">Video Synthesis &amp; Avatars</option>
+            <option value="Voice & Audio">AI Voice, TTS &amp; Game Sound/Music</option>
+            <option value="MR / VR / 3D">MR, VR &amp; 3D Spatial AI</option>
+            <option value="Code & Data">Code Gen, Vision &amp; Monetization</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="lockFilter" class="sr-only">Filter by Lock or Visited Status</label>
+          <select id="lockFilter" onchange="renderAiTable()"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-slate-700 focus:border-cyan-400 focus:outline-none text-xs sm:text-sm text-white cursor-pointer">
+            <option value="ALL">All Rows (Unlocked + Locked)</option>
+            <option value="LOCKED">Locked Rows Only</option>
+            <option value="UNLOCKED">Unlocked Rows Only</option>
+            <option value="VISITED">Visited Links Only</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 100 AI Classes Table -->
+      <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/80">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-slate-800 text-[11px] uppercase tracking-wider text-cyan-300 bg-slate-900/95">
+              <th class="py-3 px-3 w-16">#</th>
+              <th class="py-3 px-3 min-w-[200px]">AI Class / Type</th>
+              <th class="py-3 px-3 min-w-[260px]">Description &amp; GitHub / Game Fit</th>
+              <th class="py-3 px-3 min-w-[185px]">Payout / Earning (Editable)</th>
+              <th class="py-3 px-3 min-w-[230px]">AI Link Button &amp; Controls</th>
+            </tr>
+          </thead>
+          <tbody id="aiMatrixTableBody" class="divide-y divide-slate-800/75">
+            <!-- 100 rows rendered by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FOOTER DISCLAIMER -->
+    <footer class="pb-8 pt-2 text-center text-xs text-slate-400 space-y-1">
+      <p>
+        <strong class="text-cyan-300">Payout Transparency Note:</strong> Default per-class figures shown are illustrative/editable estimates or potential creator/affiliate/game-revenue models—customize every cell to match your actual contracts, ad RPMs, or game earnings.
+      </p>
+      <p class="font-mono-tech text-[11px] text-slate-500">
+        100 AI Classes &amp; Games Revenue Matrix &bull; LocalStorage Persistence &bull; Web Speech &amp; Web Audio &bull; Three.js &amp; WebXR
+      </p>
+    </footer>
+  </main>
+
+  <!-- =======================================================================
+       MODAL 1: ADD GAME & GITHUB PAGES REVENUE ENTRY
+       ======================================================================= -->
+  <div id="addGameModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-2xl blink-neon-border bg-slate-950 p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-cyber text-base sm:text-lg font-bold text-cyan-300">Add Game &amp; GitHub Payout</h3>
+        <button type="button" onclick="closeModal('addGameModal')"
+          class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+
+      <form id="addGameForm" onsubmit="handleAddGameSubmit(event)" class="space-y-3 text-xs sm:text-sm">
+        <div>
+          <label class="block text-slate-300 mb-1 font-medium">Game Title</label>
+          <input id="gameTitleInput" type="text" required placeholder="e.g., Neon Drift VR Runner"
+            class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-white" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-300 mb-1 font-medium">AI Class Used (#1–#100)</label>
+            <select id="gameAiClassSelect"
+              class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-white">
+              <!-- Populated with 100 classes -->
+            </select>
+          </div>
+          <div>
+            <label class="block text-slate-300 mb-1 font-medium">Payout / Monetization Type</label>
+            <input id="gamePayoutSourceInput" type="text" required placeholder="e.g., Ko-fi Tips / Game Ads / Sponsor"
+              class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-white" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-300 mb-1 font-medium">GitHub Pages / Play URL</label>
+            <input id="gameUrlInput" type="url" required placeholder="https://username.github.io/my-game/"
+              class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-white" />
+          </div>
+          <div>
+            <label class="block text-slate-300 mb-1 font-medium">Earnings Received (USD)</label>
+            <input id="gameEarningsInput" type="number" step="0.01" min="0" required placeholder="25.00"
+              class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-white" />
+          </div>
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="closeModal('addGameModal')"
+            class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition cursor-pointer">Cancel</button>
+          <button type="submit" class="btn-rainbow px-5 py-2 rounded-xl font-extrabold cursor-pointer">
+            Save Game &amp; Speak
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 2: GITHUB PAGES UPLOAD & PAYOUT WORKFLOW GUIDE
+       ======================================================================= -->
+  <div id="guideModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl blink-neon-border bg-slate-950 p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-cyber text-base sm:text-lg font-bold text-cyan-300">GitHub Pages Upload &amp; AI Game Payouts</h3>
+        <button type="button" onclick="closeModal('guideModal')"
+          class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+
+      <div class="space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <div class="p-3.5 rounded-xl bg-slate-900 border border-cyan-500/30">
+          <h4 class="font-bold text-cyan-300 mb-1">1. Upload This File to GitHub Pages</h4>
+          <p>
+            Save this standalone file as <code class="px-1.5 py-0.5 rounded bg-slate-800 text-amber-300 font-mono-tech">index.html</code> inside a GitHub repository (for example, <code class="font-mono-tech text-cyan-300">ai-games-matrix</code>). Go to <strong>Settings &rarr; Pages</strong>, select <strong>Deploy from a branch</strong> (<code class="font-mono-tech">main</code> / <code class="font-mono-tech">/ (root)</code>), and your live site will appear at <code class="font-mono-tech text-emerald-300">https://&lt;username&gt;.github.io/ai-games-matrix/</code>.
+          </p>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-slate-900 border border-fuchsia-500/30">
+          <h4 class="font-bold text-fuchsia-300 mb-1">2. Link Your Games &amp; Collect Game Payouts</h4>
+          <p>
+            Host your AI-assisted browser, WebGL, MR, or VR games on GitHub Pages or itch.io, then log each game in <strong>My Games &amp; GitHub Payout Ledger</strong>. You can earn via tip jars (Ko-fi, Buy Me a Coffee), sponsorships, tournament/game-jam bounties, ad networks, or paid DLC/builds.
+          </p>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-slate-900 border border-purple-500/30">
+          <h4 class="font-bold text-purple-300 mb-1">3. AI Voices, Sound Effects &amp; MR/VR Stage</h4>
+          <p>
+            Uses <strong>Web Speech API</strong> (<code class="font-mono-tech">speechSynthesis</code>) for spoken AI callouts, <strong>Web Audio API</strong> for synthesized clicks, chimes, and MR/VR pulses, and <strong>Three.js + WebXR</strong> (<code class="font-mono-tech">navigator.xr</code>) for 3D spatial preview and headset AR/VR session checks.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex justify-end">
+        <button type="button" onclick="closeModal('guideModal')"
+          class="btn-rainbow px-5 py-2 rounded-xl font-extrabold cursor-pointer">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       TOAST / STATUS MESSAGE BAR (NO alert() OR confirm())
+       ======================================================================= -->
+  <div id="toastNotification" class="fixed bottom-4 right-4 z-50 hidden max-w-sm p-3.5 rounded-2xl blink-neon-border bg-slate-950/95 text-xs sm:text-sm text-white shadow-2xl">
+    <div class="flex items-center gap-2.5">
+      <span class="text-cyan-300 font-bold">⚡</span>
+      <span id="toastMessage">Action completed.</span>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       APPLICATION JAVASCRIPT: 100 AI CLASSES, AUDIO/VOICE, THREE.JS/WEBXR,
+       LOCALSTORAGE, 3-SECOND RESTORE TIMER & GAMES LEDGER
+       ======================================================================= -->
+  <script>
+    /* =====================================================================
+       1. STORAGE KEYS & STATE DEFINITIONS
+       ===================================================================== */
+    const STORAGE_KEY_STATE = 'ai100_matrix_state_v1';
+    const STORAGE_KEY_SNAPSHOT = 'ai100_matrix_snapshot_v1';
+
+    const CATEGORIES = [
+      'Game Gen',
+      'LLM & Agents',
+      'Image & Art',
+      'Video & Avatar',
+      'Voice & Audio',
+      'MR / VR / 3D',
+      'Code & Data'
+    ];
+
+    /**
+     * Generates 100 distinct AI classes/types & AI-game niches with realistic
+     * tool titles, links, descriptions tailored to GitHub Pages & game dev,
+     * and editable illustrative monthly payout estimates (USD).
+     */
+    function buildDefault100Classes() {
+      const seeds = [
+        // Game Gen & Interactive Worlds (1-18)
+        ['Text-to-Game 2D Engine AI', 'Game Gen', 'Generates playable 2D arcade, platformer, and puzzle loops exportable to GitHub Pages.', 'Rosebud AI', 'https://rosebud.ai', '$180–$1,200/mo (Game Jam/Tips)', 350],
+        ['Text-to-Game 3D World AI', 'Game Gen', 'Builds interactive 3D scenes and gameplay prototypes for browser and WebGL publishing.', 'Scenario 3D', 'https://www.scenario.com', '$250–$2,000/mo (Indie Sales/Ads)', 520],
+        ['Anime Game Asset & Character AI', 'Game Gen', 'Creates consistent anime sprites, portraits, and combat poses for 2D/JRPG web games.', 'PixAI', 'https://pixai.art', '$120–$900/mo (Patreon/Ko-fi)', 280],
+        ['Photoreal Game Environment AI', 'Game Gen', 'Produces realistic terrain, props, and atmospheric skyboxes for showcase demos.', 'Leonardo AI', 'https://leonardo.ai', '$200–$1,500/mo (Asset Packs/Tips)', 420],
+        ['NPC Dialogue & Quest Graph AI', 'Game Gen', 'Writes branching RPG quests, faction lore, and dynamic NPC personality trees.', 'Inworld AI', 'https://inworld.ai', '$150–$1,100/mo (Story Games/Tips)', 310],
+        ['Procedural Dungeon & Level AI', 'Game Gen', 'Designs tilemaps, wave spawners, and puzzle rooms with playability tuning.', 'Ludo.ai', 'https://ludo.ai', '$140–$950/mo (Arcade Loops)', 260],
+        ['Game Balance & Difficulty AI', 'Game Gen', 'Simulates player win rates and tunes economy curves for idle and roguelike titles.', 'Modl.ai', 'https://modl.ai', '$180–$1,300/mo (Retention/Ads)', 340],
+        ['Visual Novel Scene & Script AI', 'Game Gen', 'Drafts interactive dating/thriller visual novels ready for static GitHub hosting.', 'NovelAI', 'https://novelai.net', '$100–$850/mo (Supporter Tiers)', 240],
+        ['Pixel Art & Retro Sprite AI', 'Game Gen', 'Generates 8-bit and 16-bit tilesets, coins, and boss sprites for retro web games.', 'PixelLab', 'https://www.pixellab.ai', '$120–$800/mo (Itch.io/Tips)', 220],
+        ['Card Battler & Deck Synergy AI', 'Game Gen', 'Balances TCG/roguelike card stats, keywords, and boss combos automatically.', 'Charisma.ai', 'https://charisma.ai', '$150–$1,000/mo (Strategy Games)', 275],
+        ['Racing Track & Drift Physics AI', 'Game Gen', 'Generates spline circuits, checkpoint layouts, and arcade handling presets.', 'Unity Muse', 'https://unity.com/products/unity-muse', '$200–$1,400/mo (WebGL Racing)', 390],
+        ['Horror Atmosphere & Jump-Scare AI', 'Game Gen', 'Paces flashlight tension, shadow cues, and audio stingers in browser horror.', 'Sloyd AI', 'https://www.sloyd.ai', '$160–$1,150/mo (Viral Horror)', 330],
+        ['Puzzle Level Generator AI', 'Game Gen', 'Creates solvable logic grids, match-3 boards, and physics contraption puzzles.', 'Scenario', 'https://www.scenario.com', '$130–$900/mo (Ad RPM Games)', 250],
+        ['RTS & Tower Defense Wave AI', 'Game Gen', 'Schedules enemy waves, lane counters, and upgrade trees for strategy games.', 'Rosebud AI', 'https://rosebud.ai', '$170–$1,200/mo (Strategy Tips)', 320],
+        ['Rhythm & Beatmap Generator AI', 'Game Gen', 'Maps note lanes and timing patterns to BPM tracks for web rhythm games.', 'Suno AI', 'https://suno.com', '$140–$950/mo (Music Games)', 290],
+        ['Trivia & Quiz Knowledge AI', 'Game Gen', 'Generates verified trivia packs, clues, and dynamic difficulty ladders.', 'Perplexity', 'https://www.perplexity.ai', '$110–$750/mo (Social Quiz)', 210],
+        ['Tycoon & Simulation Economy AI', 'Game Gen', 'Models supply/demand pricing, upgrades, and customer spikes in sim games.', 'Claude', 'https://claude.ai', '$180–$1,250/mo (Sim Games)', 360],
+        ['Multi-Agent Co-Op Bot AI', 'Game Gen', 'Powers teammate and rival bots with tactical roles in arena & party games.', 'OpenAI', 'https://platform.openai.com', '$220–$1,600/mo (Multiplayer)', 450],
+
+        // LLM Chat & Autonomous Agents (19-34)
+        ['Frontier Reasoning LLM', 'LLM & Agents', 'Solves multi-step game architectures, math formulas, and bug diagnosis.', 'ChatGPT', 'https://chatgpt.com', '$250–$2,500/mo (Tools/Bounties)', 600],
+        ['Long-Context Document & Lore LLM', 'LLM & Agents', 'Ingests huge game bibles, rulesets, and codebases without losing context.', 'Claude', 'https://claude.ai', '$250–$2,200/mo (Consulting/Apps)', 550],
+        ['Real-Time Web Search AI', 'LLM & Agents', 'Fetches live pricing, API docs, and game market trends with citations.', 'Perplexity', 'https://www.perplexity.ai', '$150–$1,200/mo (Research/Guides)', 310],
+        ['Autonomous Browser Agent AI', 'LLM & Agents', 'Automates multi-step web workflows, QA checks, and publishing checklists.', 'Manus AI', 'https://manus.im', '$200–$1,800/mo (Automation)', 440],
+        ['Autonomous Coding Agent AI', 'LLM & Agents', 'Plans, edits, and verifies full features across HTML/JS/CSS GitHub repos.', 'Cursor', 'https://www.cursor.com', '$300–$3,000/mo (Indie Dev)', 720],
+        ['Local Private LLM Runner', 'LLM & Agents', 'Runs offline quantized models locally with zero per-token API cost.', 'Ollama', 'https://ollama.com', '$100–$900/mo (Zero-API Margin)', 230],
+        ['Prompt Optimization & Eval AI', 'LLM & Agents', 'Tests prompts systematically to keep AI NPCs and generators on-brand.', 'Hugging Face', 'https://huggingface.co', '$140–$1,000/mo (Prompt Packs)', 270],
+        ['Retrieval-Augmented (RAG) Knowledge AI', 'LLM & Agents', 'Grounds game wikis and player help-bots in your exact documentation.', 'Cohere', 'https://cohere.com', '$180–$1,400/mo (Support/Tools)', 350],
+        ['Roleplay & Persona Chat AI', 'LLM & Agents', 'Delivers expressive character voices and memory for interactive fiction.', 'Character.ai', 'https://character.ai', '$150–$1,100/mo (Story/Tips)', 300],
+        ['Multilingual Localization LLM', 'LLM & Agents', 'Translates UI strings, game menus, and store descriptions across languages.', 'DeepL', 'https://www.deepl.com', '$130–$950/mo (Global Reach)', 265],
+        ['Structured JSON & Schema LLM', 'LLM & Agents', 'Outputs strict JSON levels, item stats, and configs that never break parsers.', 'OpenAI', 'https://platform.openai.com', '$160–$1,150/mo (Data Pipelines)', 325],
+        ['Voice-to-Agent Concierge AI', 'LLM & Agents', 'Handles hands-free voice commands while playtesting or building scenes.', 'ElevenLabs', 'https://elevenlabs.io', '$170–$1,200/mo (Voice Apps)', 340],
+        ['Workflow Orchestration Agent AI', 'LLM & Agents', 'Chains triggers, webhooks, and GitHub release notes automatically.', 'n8n', 'https://n8n.io', '$200–$1,500/mo (Ops/Automation)', 410],
+        ['Fact-Check & Hallucination Guard AI', 'LLM & Agents', 'Verifies claims, code syntax, and rules before publishing to players.', 'Google AI Studio', 'https://aistudio.google.com', '$140–$900/mo (QA/Safety)', 255],
+        ['Creative Brainstorm & Hook AI', 'LLM & Agents', 'Generates catchy game titles, trailers hooks, and TikTok/Shorts angles.', 'Gemini', 'https://gemini.google.com', '$150–$1,100/mo (Creator Growth)', 295],
+        ['Personal Productivity & Planner AI', 'LLM & Agents', 'Turns sprint goals into daily GitHub commits and milestone checklists.', 'Notion AI', 'https://www.notion.so', '$120–$850/mo (Solo Dev Speed)', 225],
+
+        // Diffusion Image & Game Assets (35-48)
+        ['Text-to-Image Concept Art AI', 'Image & Art', 'Creates key art, poster thumbnails, and moodboards for GitHub game pages.', 'Midjourney', 'https://www.midjourney.com', '$200–$1,800/mo (Thumbnails/Art)', 460],
+        ['Open-Weight Diffusion Image AI', 'Image & Art', 'Customizable image generation with LoRAs and control workflows.', 'Flux / BFL', 'https://blackforestlabs.ai', '$180–$1,400/mo (Custom Styles)', 370],
+        ['Seamless Texture & PBR Map AI', 'Image & Art', 'Generates albedo, normal, roughness, and height maps for 3D meshes.', 'Polycam', 'https://poly.cam', '$170–$1,250/mo (3D Materials)', 355],
+        ['Icon & UI HUD Button AI', 'Image & Art', 'Designs crisp health bars, inventory icons, neon badges, and cursors.', 'Recraft', 'https://www.recraft.ai', '$150–$1,050/mo (UI Kits)', 285],
+        ['Vector Logo & Emblem AI', 'Image & Art', 'Produces scalable SVG/vector emblems for clans, guilds, and studios.', 'Ideogram', 'https://ideogram.ai', '$160–$1,100/mo (Branding/Merch)', 310],
+        ['Character Turnaround & Pose AI', 'Image & Art', 'Keeps front/side/back character sheets consistent across animations.', 'Leonardo AI', 'https://leonardo.ai', '$175–$1,200/mo (Character Art)', 345],
+        ['Background Removal & Cutout AI', 'Image & Art', 'Cleans sprites and promotional cutouts rapidly for web canvas layers.', 'Remove.bg', 'https://www.remove.bg', '$90–$600/mo (Asset Prep)', 180],
+        ['Image Upscaling & Super-Res AI', 'Image & Art', 'Sharpens low-res textures and cover art without jagged artifacts.', 'Magnific AI', 'https://magnific.ai', '$150–$1,000/mo (HD Polish)', 290],
+        ['Inpainting & Object Edit AI', 'Image & Art', 'Replaces or removes specific props inside existing game backgrounds.', 'Adobe Firefly', 'https://firefly.adobe.com', '$140–$950/mo (Scene Edits)', 275],
+        ['Comic & Manga Panel AI', 'Image & Art', 'Builds sequential story panels for cutscenes and webcomic tie-ins.', 'PixAI', 'https://pixai.art', '$130–$900/mo (Webtoon/Lore)', 260],
+        ['Isometric Diorama & Map AI', 'Image & Art', 'Renders isometric city blocks, strategy maps, and tactical grids.', 'Scenario', 'https://www.scenario.com', '$165–$1,150/mo (Strategy/Sim)', 320],
+        ['Album & Game Soundtrack Cover AI', 'Image & Art', 'Designs synthwave, cyberpunk, and chiptune cover art for releases.', 'Ideogram', 'https://ideogram.ai', '$120–$850/mo (Audio Releases)', 235],
+        ['ControlNet Pose & Depth AI', 'Image & Art', 'Locks exact character skeletons or depth maps for predictable renders.', 'Hugging Face', 'https://huggingface.co', '$150–$1,050/mo (Controlled Art)', 305],
+        ['Merchandise & T-Shirt Mockup AI', 'Image & Art', 'Creates print-ready graphics for fan merch and creator storefronts.', 'Printful', 'https://www.printful.com', '$140–$1,200/mo (Fan Merch)', 330],
+
+        // Video Synthesis & Avatars (49-62)
+        ['Text-to-Video Trailer AI', 'Video & Avatar', 'Produces short gameplay teasers and promo clips for social feeds.', 'Runway', 'https://runwayml.com', '$220–$1,800/mo (Promos/Ads)', 490],
+        ['Image-to-Video Motion AI', 'Video & Avatar', 'Animates static character art or scenes with subtle camera motion.', 'Luma Dream Machine', 'https://lumalabs.ai/dream-machine', '$180–$1,400/mo (Live Wallpapers)', 380],
+        ['Talking Avatar & Lip-Sync AI', 'Video & Avatar', 'Animates hosts and tutorial guides synced to voiceover scripts.', 'HeyGen', 'https://www.heygen.com', '$200–$1,600/mo (Devlogs/Guides)', 430],
+        ['Video-to-Video Style Transfer AI', 'Video & Avatar', 'Transforms recorded webcam or gameplay footage into anime/cyberpunk.', 'Pika', 'https://pika.art', '$170–$1,250/mo (Shorts/Reels)', 350],
+        ['Motion Capture from Video AI', 'Video & Avatar', 'Extracts skeletal movement from video clips for 3D character rigs.', 'Move AI', 'https://www.move.ai', '$190–$1,350/mo (3D Animation)', 395],
+        ['AI VTuber & Live Stream Avatar', 'Video & Avatar', 'Drives reactive live stream avatars with expressions and voice sync.', 'VTube Studio', 'https://denchisoft.com', '$200–$2,200/mo (Stream Tips/Subs)', 540],
+        ['Auto-Caption & Clip Highlight AI', 'Video & Avatar', 'Cuts long gameplay recordings into viral vertical highlights with captions.', 'CapCut', 'https://www.capcut.com', '$180–$1,500/mo (Creator Fund/Ads)', 410],
+        ['3D Camera Path & Flythrough AI', 'Video & Avatar', 'Generates smooth cinematic orbits around worlds and models.', 'Luma Dream Machine', 'https://lumalabs.ai/dream-machine', '$150–$1,050/mo (Showcases)', 300],
+        ['Green Screen & Background Video AI', 'Video & Avatar', 'Removes video backgrounds cleanly for picture-in-picture overlays.', 'Unscreen', 'https://www.unscreen.com', '$110–$750/mo (Stream Overlays)', 215],
+        ['AI Storyboard & Animatic AI', 'Video & Avatar', 'Turns scripts into sequenced animatic frames before full production.', 'Kling AI', 'https://klingai.com', '$160–$1,100/mo (Pre-Vis)', 315],
+        ['Facial Expression & Emotion AI', 'Video & Avatar', 'Adjusts character expressions dynamically during dialogue scenes.', 'HeyGen', 'https://www.heygen.com', '$140–$950/mo (Cutscenes)', 270],
+        ['Looping Ambient Motion AI', 'Video & Avatar', 'Creates seamless looping rain, neon, or portal backdrops for web UIs.', 'Runway', 'https://runwayml.com', '$130–$900/mo (Web Backgrounds)', 255],
+        ['Ad Creative Variant Generator AI', 'Video & Avatar', 'Produces multiple hook variations for testing game promo campaigns.', 'Canva', 'https://www.canva.com', '$175–$1,300/mo (Growth/CPI)', 365],
+        ['Screen-to-Tutorial Explainer AI', 'Video & Avatar', 'Turns feature walkthroughs into clean annotated release videos.', 'Descript', 'https://www.descript.com', '$150–$1,050/mo (Docs/Tutorials)', 295],
+
+        // Voice & Audio (63-75)
+        ['Neural Text-to-Speech (TTS) AI', 'Voice & Audio', 'Speaks AI class callouts, narrations, and character lines naturally.', 'ElevenLabs', 'https://elevenlabs.io', '$200–$1,600/mo (Voice Apps/Games)', 440],
+        ['Voice Cloning & Custom Timbre AI', 'Voice & Audio', 'Creates consistent custom voices for recurring AI hosts or characters.', 'ElevenLabs', 'https://elevenlabs.io', '$180–$1,400/mo (Voice Packs)', 385],
+        ['Text-to-Music & Soundtrack AI', 'Voice & Audio', 'Generates synthwave, chiptune, boss themes, and ambient game loops.', 'Suno AI', 'https://suno.com', '$175–$1,350/mo (Game OST/Streams)', 360],
+        ['Sound Effects (SFX) Foley AI', 'Voice & Audio', 'Synthesizes laser blasts, footsteps, UI clicks, and sci-fi impacts.', 'ElevenLabs SFX', 'https://elevenlabs.io/sound-effects', '$160–$1,150/mo (Game Audio)', 325],
+        ['Speech-to-Text & Transcription AI', 'Voice & Audio', 'Transcribes voice notes, playtest feedback, and captions accurately.', 'AssemblyAI', 'https://www.assemblyai.com', '$120–$850/mo (Tools/Subtitles)', 230],
+        ['Real-Time Voice Changer AI', 'Voice & Audio', 'Transforms live microphone pitch and timbre for radio/robot comms.', 'Voicemod', 'https://www.voicemod.net', '$140–$1,000/mo (Voice Comms)', 280],
+        ['Audio Noise & Echo Removal AI', 'Voice & Audio', 'Cleans raw mic recordings and game audio stems for crisp playback.', 'Adobe Podcast', 'https://podcast.adobe.com', '$110–$750/mo (Audio Polish)', 210],
+        ['AI Podcast & Radio Show Gen', 'Voice & Audio', 'Generates two-host AI radio banter and updates for your hub.', 'NotebookLM', 'https://notebooklm.google.com', '$130–$900/mo (Audio Feeds)', 250],
+        ['Adaptive Dynamic Music AI', 'Voice & Audio', 'Shifts musical intensity between calm exploration and high-action combat.', 'AIVA', 'https://www.aiva.ai', '$150–$1,050/mo (Dynamic OST)', 300],
+        ['Vocal Stem & Beat Separation AI', 'Voice & Audio', 'Splits tracks into vocals, drums, bass, and synths for remix games.', 'Moises', 'https://moises.ai', '$120–$800/mo (Remix Tools)', 225],
+        ['Multi-Speaker Dialogue Dubbing AI', 'Voice & Audio', 'Localizes spoken lines into multiple languages with timing alignment.', 'ElevenLabs', 'https://elevenlabs.io', '$165–$1,150/mo (Global Voice)', 335],
+        ['Spatial 3D Audio Panning AI', 'Voice & Audio', 'Positions sound sources in 3D/VR space for directional awareness.', 'Web Audio API', 'https://developer.mozilla.org', '$140–$950/mo (VR Immersion)', 275],
+        ['Text-to-Jingle & Intro Chime AI', 'Voice & Audio', 'Creates short sonic logos for game launches, wins, and unlocks.', 'Suno AI', 'https://suno.com', '$115–$780/mo (Brand Audio)', 220],
+
+        // MR / VR / 3D Spatial AI (76-88)
+        ['Text-to-3D Mesh Generator AI', 'MR / VR / 3D', 'Generates 3D GLB/OBJ models for Three.js, WebGL, and VR scenes.', 'Meshy AI', 'https://www.meshy.ai', '$220–$1,800/mo (3D & VR Assets)', 480],
+        ['3D Gaussian Splatting & NeRF AI', 'MR / VR / 3D', 'Captures photorealistic 3D environments from photos or video.', 'Luma Genie', 'https://lumalabs.ai', '$200–$1,600/mo (Spatial Scenes)', 425],
+        ['WebXR VR World & Cockpit AI', 'MR / VR / 3D', 'Powers immersive VR environments and interactive spatial dashboards.', 'Three.js', 'https://threejs.org', '$240–$2,000/mo (VR Experiences)', 530],
+        ['WebXR MR Passthrough Spatial AI', 'MR / VR / 3D', 'Anchors virtual holograms and info cards over real-world views.', 'WebXR Device API', 'https://immersive-web.github.io', '$220–$1,750/mo (MR Apps)', 465],
+        ['Hand & Gesture Tracking Spatial AI', 'MR / VR / 3D', 'Enables pinch, point, and swipe interactions in MR/VR interfaces.', 'MediaPipe', 'https://ai.google.dev/edge/mediapipe', '$180–$1,350/mo (Gesture UI)', 375],
+        ['Parametric 3D Prop & Architecture AI', 'MR / VR / 3D', 'Generates modular sci-fi corridors, pillars, and arenas via sliders.', 'Sloyd AI', 'https://www.sloyd.ai', '$170–$1,200/mo (Level Props)', 345],
+        ['3D Character Rigging & Auto-Skin AI', 'MR / VR / 3D', 'Adds skeletons and weight painting to static 3D characters fast.', 'Mixamo', 'https://www.mixamo.com', '$160–$1,100/mo (Animated 3D)', 315],
+        ['Spatial Audio & Haptic Cue AI', 'MR / VR / 3D', 'Pairs visual spatial nodes with directional audio and pulse feedback.', 'Three.js', 'https://threejs.org', '$150–$1,050/mo (Sensory UX)', 295],
+        ['VR Escape Room & Puzzle Spatial AI', 'MR / VR / 3D', 'Designs spatial clues, 3D locks, and interactive room triggers.', 'Spline', 'https://spline.design', '$190–$1,450/mo (Interactive 3D)', 405],
+        ['AR Marker & Plane Anchor AI', 'MR / VR / 3D', 'Places 3D objects onto detected surfaces and spatial anchors.', 'Model Viewer', 'https://modelviewer.dev', '$160–$1,150/mo (Web AR)', 325],
+        ['Voxel & Block-World Builder AI', 'MR / VR / 3D', 'Generates voxel chunks and destructible structures for sandbox games.', 'Meshy AI', 'https://www.meshy.ai', '$155–$1,100/mo (Sandbox Games)', 310],
+        ['3D Shader & Neon Material AI', 'MR / VR / 3D', 'Crafts glowing shaders, fresnel rims, and holographic scanlines.', 'Three.js', 'https://threejs.org', '$175–$1,250/mo (Visual FX)', 355],
+        ['Spatial UI & Floating HUD AI', 'MR / VR / 3D', 'Designs diegetic 3D panels and curved VR control menus.', 'Spline', 'https://spline.design', '$165–$1,150/mo (Spatial UI)', 330],
+
+        // Code Gen, Vision & Monetization (89-100)
+        ['AI Pair Programmer & IDE AI', 'Code & Data', 'Writes clean HTML, CSS, JS, TypeScript, and shaders at high speed.', 'GitHub Copilot', 'https://github.com/features/copilot', '$250–$2,400/mo (Dev Velocity)', 580],
+        ['GitHub Repo & CI/CD Automation AI', 'Code & Data', 'Automates commits, pull requests, issues, and GitHub Pages deploys.', 'GitHub', 'https://github.com', '$200–$1,800/mo (Open/Indie Ops)', 450],
+        ['WebGL & Canvas Physics Helper AI', 'Code & Data', 'Builds collision detection, particle bursts, and 60fps game loops.', 'MDN Web Docs', 'https://developer.mozilla.org', '$180–$1,400/mo (Browser Games)', 390],
+        ['Computer Vision & Object Detect AI', 'Code & Data', 'Detects shapes, poses, or webcam markers for interactive games.', 'Roboflow', 'https://roboflow.com', '$170–$1,300/mo (Vision Games)', 360],
+        ['OCR & Screen Text Extractor AI', 'Code & Data', 'Reads text from screenshots, cards, or HUDs for automation tools.', 'Google Cloud Vision', 'https://cloud.google.com/vision', '$130–$900/mo (Utility Tools)', 250],
+        ['Analytics & Player Retention AI', 'Code & Data', 'Tracks drop-off levels, session length, and payout conversion funnels.', 'Plausible', 'https://plausible.io', '$150–$1,200/mo (Growth/RPM)', 320],
+        ['SEO & Discovery Metadata AI', 'Code & Data', 'Optimizes page titles, OpenGraph cards, and keywords for search traffic.', 'Google Search Central', 'https://developers.google.com/search', '$140–$1,100/mo (Organic Traffic)', 295],
+        ['Creator Tip & Supporter Funnel AI', 'Code & Data', 'Connects free GitHub games to supporter memberships and tip goals.', 'Ko-fi', 'https://ko-fi.com', '$150–$2,000/mo (Direct Fan Pay)', 470],
+        ['Indie Game Storefront & Bundles AI', 'Code & Data', 'Packages game builds, devlogs, and asset packs for community sales.', 'itch.io', 'https://itch.io', '$150–$1,800/mo (Game Sales)', 420],
+        ['Automated QA & Bug Hunter AI', 'Code & Data', 'Finds edge-case null errors, layout overflows, and audio lockups.', 'Sentry', 'https://sentry.io', '$140–$1,000/mo (Stability)', 285],
+        ['API & Webhook Integration AI', 'Code & Data', 'Connects leaderboards, cloud saves, and notifications cleanly.', 'Cloudflare Workers', 'https://workers.cloudflare.com', '$160–$1,250/mo (Backend Glue)', 340],
+        ['Portfolio & Hub Showcase AI', 'Code & Data', 'Turns your GitHub projects, games, and payouts into a live hub.', 'GitHub Pages', 'https://pages.github.com', '$200–$2,200/mo (Hub & Brand)', 510]
+      ];
+
+      return seeds.map((item, idx) => ({
+        id: idx + 1,
+        name: item[0],
+        category: item[1],
+        description: item[2],
+        toolTitle: item[3],
+        url: item[4],
+        payoutModel: item[5],
+        estMonthlyUsd: item[6],
+        locked: false,
+        visitedCount: 0,
+        lastVisitedAt: null
+      }));
+    }
+
+    function buildDefaultGames() {
+      return [
+        {
+          id: 'game-1',
+          title: 'Cyber Neon Dash (GitHub Demo)',
+          aiClassId: 1,
+          url: 'https://pages.github.com',
+          payoutSource: 'Ko-fi / Creator Tips',
+          earnings: 45.00,
+          updatedAt: new Date().toLocaleTimeString()
+        },
+        {
+          id: 'game-2',
+          title: 'VR Hologram Orbit Prototype',
+          aiClassId: 78,
+          url: 'https://threejs.org',
+          payoutSource: 'Indie Showcase Bounty',
+          earnings: 120.00,
+          updatedAt: new Date().toLocaleTimeString()
+        }
+      ];
+    }
+
+    /* =====================================================================
+       2. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+       ===================================================================== */
+    let appState = {
+      classes: buildDefault100Classes(),
+      games: buildDefaultGames(),
+      voiceEnabled: true,
+      sfxEnabled: true,
+      selectedClassId: 1,
+      stageMode: '3D',
+      lastSavedAt: new Date().toLocaleTimeString()
+    };
+
+    let currentSelectedClassId = 1;
+    let countdownInterval = null;
+    let countdownSecondsLeft = 3;
+
+    function saveStateToLocalStorage(label = 'Auto-Saved') {
+      try {
+        appState.lastSavedAt = new Date().toLocaleTimeString();
+        localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(appState));
+        const labelEl = document.getElementById('lastSavedLabel');
+        if (labelEl) {
+          labelEl.textContent = `${label}: ${appState.lastSavedAt}`;
+        }
+      } catch (err) {
+        console.error('Failed saving state to localStorage:', err);
+        showToast('Warning: Could not write to localStorage.');
+      }
+    }
+
+    function loadStateFromLocalStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_STATE);
+        if (!raw) {
+          saveStateToLocalStorage('Init Saved');
+          return;
+        }
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.classes) && parsed.classes.length === 100) {
+          appState.classes = parsed.classes;
+          appState.games = Array.isArray(parsed.games) ? parsed.games : buildDefaultGames();
+          appState.voiceEnabled = parsed.voiceEnabled !== undefined ? Boolean(parsed.voiceEnabled) : true;
+          appState.sfxEnabled = parsed.sfxEnabled !== undefined ? Boolean(parsed.sfxEnabled) : true;
+          appState.selectedClassId = parsed.selectedClassId || 1;
+          appState.stageMode = parsed.stageMode || '3D';
+          appState.lastSavedAt = parsed.lastSavedAt || new Date().toLocaleTimeString();
+          currentSelectedClassId = appState.selectedClassId;
+        }
+      } catch (err) {
+        console.error('Failed loading state from localStorage:', err);
+        appState.classes = buildDefault100Classes();
+        appState.games = buildDefaultGames();
+      }
+    }
+
+    /* =====================================================================
+       3. 3-SECOND COUNTDOWN RESTORATION TIMER (ON RESET / SNAPSHOT CHANGE)
+       ===================================================================== */
+    function triggerResetWithCountdown() {
+      try {
+        // Save snapshot before resetting so user can restore within 3 seconds
+        localStorage.setItem(STORAGE_KEY_SNAPSHOT, JSON.stringify(appState));
+        appState.classes = buildDefault100Classes();
+        appState.games = buildDefaultGames();
+        saveStateToLocalStorage('Reset');
+        renderAll();
+        playSfx('scan');
+        speakText('Matrix reset to defaults. Three second restoration timer active.');
+
+        startRestoreCountdown(
+          'Defaults Reset — 3s Auto-Restore Countdown',
+          'Your previous edits and game logs were saved in a snapshot. Restoring in 3 seconds unless kept.'
+        );
+      } catch (err) {
+        console.error('Reset error:', err);
+        showToast('Error resetting state.');
+      }
+    }
+
+    function startRestoreCountdown(title, desc) {
+      clearRestoreCountdown();
+      countdownSecondsLeft = 3;
+
+      const banner = document.getElementById('restoreCountdownBanner');
+      const numEl = document.getElementById('countdownNumber');
+      const titleEl = document.getElementById('restoreBannerTitle');
+      const descEl = document.getElementById('restoreBannerDesc');
+
+      if (!banner || !numEl) return;
+      titleEl.textContent = title;
+      descEl.textContent = desc;
+      numEl.textContent = String(countdownSecondsLeft);
+      banner.classList.remove('hidden');
+
+      countdownInterval = setInterval(() => {
+        countdownSecondsLeft -= 1;
+        if (countdownSecondsLeft > 0) {
+          numEl.textContent = String(countdownSecondsLeft);
+          playSfx('click');
+        } else {
+          restoreFromSnapshotNow();
+        }
+      }, 1000);
+    }
+
+    function clearRestoreCountdown() {
+      if (countdownInterval) {
+        clearInterval(countdownInterval);
+        countdownInterval = null;
+      }
+      const banner = document.getElementById('restoreCountdownBanner');
+      if (banner) banner.classList.add('hidden');
+    }
+
+    function restoreFromSnapshotNow() {
+      clearRestoreCountdown();
+      try {
+        const snapRaw = localStorage.getItem(STORAGE_KEY_SNAPSHOT);
+        if (!snapRaw) {
+          showToast('No snapshot available to restore.');
+          return;
+        }
+        const snap = JSON.parse(snapRaw);
+        appState = { ...appState, ...snap };
+        currentSelectedClassId = appState.selectedClassId || 1;
+        saveStateToLocalStorage('Restored');
+        renderAll();
+        playSfx('unlock');
+        speakText('Previous matrix snapshot restored.');
+        showToast('Previous state restored from 3-second snapshot.');
+      } catch (err) {
+        console.error('Restore snapshot error:', err);
+        showToast('Could not restore snapshot.');
+      }
+    }
+
+    function keepCurrentChanges() {
+      clearRestoreCountdown();
+      localStorage.removeItem(STORAGE_KEY_SNAPSHOT);
+      saveStateToLocalStorage('Kept');
+      playSfx('chime');
+      showToast('Kept current changes.');
+    }
+
+    /* =====================================================================
+       4. WEB AUDIO API SYNTHESIZED SOUND EFFECTS & WEB SPEECH AI VOICE
+       ===================================================================== */
+    let audioCtx = null;
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    /**
+     * Synthesizes lightweight sci-fi/cyberpunk sound effects via Web Audio API.
+     * Types: 'click' | 'scan' | 'unlock' | 'lock' | 'chime' | 'mr'
+     */
+    function playSfx(type = 'click') {
+      if (!appState.sfxEnabled) return;
+      try {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (type === 'click') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(640, now);
+          osc.frequency.exponentialRampToValueAtTime(920, now + 0.06);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          osc.start(now);
+          osc.stop(now + 0.075);
+        } else if (type === 'scan') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(280, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.22);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else if (type === 'unlock') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        } else if (type === 'lock') {
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(190, now + 0.16);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.start(now);
+          osc.stop(now + 0.19);
+        } else if (type === 'chime') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(880, now);
+          osc.frequency.exponentialRampToValueAtTime(1320, now + 0.18);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else if (type === 'mr') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(160, now);
+          osc.frequency.exponentialRampToValueAtTime(540, now + 0.32);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          osc.start(now);
+          osc.stop(now + 0.38);
+        }
+      } catch (err) {
+        console.warn('SFX playback skipped:', err);
+      }
+    }
+
+    /**
+     * Speaks text aloud using browser-native Web Speech API (speechSynthesis).
+     */
+    function speakText(text) {
+      if (!appState.voiceEnabled) return;
+      if (!('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.rate = 1.03;
+        utter.pitch = 1.05;
+        utter.volume = 0.9;
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        console.warn('Speech synthesis error:', err);
+      }
+    }
+
+    function toggleVoiceEnabled() {
+      appState.voiceEnabled = !appState.voiceEnabled;
+      updateAudioButtonsUI();
+      saveStateToLocalStorage('Voice Toggle');
+      if (appState.voiceEnabled) {
+        playSfx('chime');
+        speakText('AI voice callouts enabled.');
+      } else {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        playSfx('click');
+      }
+    }
+
+    function toggleSfxEnabled() {
+      appState.sfxEnabled = !appState.sfxEnabled;
+      updateAudioButtonsUI();
+      saveStateToLocalStorage('SFX Toggle');
+      if (appState.sfxEnabled) {
+        playSfx('chime');
+      }
+    }
+
+    function updateAudioButtonsUI() {
+      const vLabel = document.getElementById('voiceLabel');
+      const vIcon = document.getElementById('voiceIcon');
+      const sLabel = document.getElementById('sfxLabel');
+      const sIcon = document.getElementById('sfxIcon');
+
+      if (vLabel && vIcon) {
+        vLabel.textContent = appState.voiceEnabled ? 'AI Voice: ON' : 'AI Voice: OFF';
+        vIcon.textContent = appState.voiceEnabled ? '🔊' : '🔇';
+      }
+      if (sLabel && sIcon) {
+        sLabel.textContent = appState.sfxEnabled ? 'SFX: ON' : 'SFX: OFF';
+        sIcon.textContent = appState.sfxEnabled ? '🎛️' : '🔕';
+      }
+    }
+
+    /* =====================================================================
+       5. THREE.JS & WEBXR MR/VR SPATIAL STAGE
+       ===================================================================== */
+    let scene, camera, renderer, coreMesh, outerRing, particleSystem, gridHelper;
+    let isDragging3D = false;
+    let prevPointer = { x: 0, y: 0 };
+    let targetRot = { x: 0.35, y: 0.45 };
+    let lastFrameTime = performance.now();
+    let frameCount = 0;
+
+    function initThreeStage() {
+      const container = document.getElementById('xrCanvasWrap');
+      const canvas = document.getElementById('threeXrCanvas');
+      if (!container || !canvas || typeof THREE === 'undefined') return;
+
+      try {
+        scene = new THREE.Scene();
+
+        const width = container.clientWidth || 640;
+        const height = container.clientHeight || 320;
+
+        camera = new THREE.PerspectiveCamera(55, width / height, 0.1, 100);
+        camera.position.set(0, 1.35, 4.4);
+
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setSize(width, height, false);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+        // Lights
+        const ambient = new THREE.AmbientLight(0x88ccff, 0.85);
+        scene.add(ambient);
+
+        const cyanLight = new THREE.PointLight(0x00f5ff, 2.2, 16);
+        cyanLight.position.set(3, 3, 3);
+        scene.add(cyanLight);
+
+        const pinkLight = new THREE.PointLight(0xff2a85, 2.0, 16);
+        pinkLight.position.set(-3, -1, 2);
+        scene.add(pinkLight);
+
+        // Central Spatial AI Core Polyhedron
+        const coreGeo = new THREE.OctahedronGeometry(0.95, 1);
+        const coreMat = new THREE.MeshStandardMaterial({
+          color: 0x00f5ff,
+          emissive: 0x1d4ed8,
+          emissiveIntensity: 0.55,
+          wireframe: false,
+          roughness: 0.25,
+          metalness: 0.7
+        });
+        coreMesh = new THREE.Mesh(coreGeo, coreMat);
+        scene.add(coreMesh);
+
+        // Outer Neon Ring
+        const ringGeo = new THREE.TorusGeometry(1.5, 0.035, 16, 80);
+        const ringMat = new THREE.MeshBasicMaterial({ color: 0xff2a85 });
+        outerRing = new THREE.Mesh(ringGeo, ringMat);
+        outerRing.rotation.x = Math.PI / 3;
+        scene.add(outerRing);
+
+        // Spatial Grid Floor (adapts for MR / VR modes)
+        gridHelper = new THREE.GridHelper(10, 20, 0x00f5ff, 0x1e293b);
+        gridHelper.position.y = -1.35;
+        scene.add(gridHelper);
+
+        // Particle Field
+        const starCount = 240;
+        const starPositions = new Float32Array(starCount * 3);
+        for (let i = 0; i < starCount * 3; i++) {
+          starPositions[i] = (Math.random() - 0.5) * 9;
+        }
+        const starGeo = new THREE.BufferGeometry();
+        starGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
+        const starMat = new THREE.PointsMaterial({ color: 0xa855f7, size: 0.055 });
+        particleSystem = new THREE.Points(starGeo, starMat);
+        scene.add(particleSystem);
+
+        // Pointer & Touch Orbit Controls
+        const startDrag = (clientX, clientY) => {
+          isDragging3D = true;
+          prevPointer = { x: clientX, y: clientY };
+        };
+        const moveDrag = (clientX, clientY) => {
+          if (!isDragging3D) return;
+          const dx = clientX - prevPointer.x;
+          const dy = clientY - prevPointer.y;
+          targetRot.y += dx * 0.01;
+          targetRot.x += dy * 0.01;
+          targetRot.x = Math.max(-1.2, Math.min(1.2, targetRot.x));
+          prevPointer = { x: clientX, y: clientY };
+        };
+        const endDrag = () => {
+          isDragging3D = false;
+        };
+
+        canvas.addEventListener('mousedown', (e) => startDrag(e.clientX, e.clientY));
+        window.addEventListener('mousemove', (e) => moveDrag(e.clientX, e.clientY));
+        window.addEventListener('mouseup', endDrag);
+
+        canvas.addEventListener('touchstart', (e) => {
+          if (e.touches.length > 0) {
+            startDrag(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }, { passive: true });
+        canvas.addEventListener('touchmove', (e) => {
+          if (e.touches.length > 0) {
+            moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }, { passive: true });
+        canvas.addEventListener('touchend', endDrag);
+
+        window.addEventListener('resize', resizeThreeStage);
+        setStageMode(appState.stageMode || '3D', true);
+        checkWebXrSupport();
+        requestAnimationFrame(animateThreeStage);
+      } catch (err) {
+        console.error('Three.js initialization error:', err);
+      }
+    }
+
+    function resizeThreeStage() {
+      const container = document.getElementById('xrCanvasWrap');
+      if (!container || !renderer || !camera) return;
+      const w = container.clientWidth || 640;
+      const h = container.clientHeight || 320;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false);
+    }
+
+    function setStageMode(mode, silent = false) {
+      appState.stageMode = mode;
+      const badge = document.getElementById('xrModeBadge');
+      const statusText = document.getElementById('xrStatusText');
+      const wrap = document.getElementById('xrCanvasWrap');
+
+      const btn3D = document.getElementById('modeBtn3D');
+      const btnMR = document.getElementById('modeBtnMR');
+      const btnVR = document.getElementById('modeBtnVR');
+
+      [btn3D, btnMR, btnVR].forEach((b) => {
+        if (!b) return;
+        b.classList.remove('bg-cyan-500', 'text-slate-950');
+        b.classList.add('bg-slate-800');
+      });
+
+      if (mode === 'MR') {
+        if (btnMR) {
+          btnMR.classList.remove('bg-slate-800');
+          btnMR.classList.add('bg-cyan-500', 'text-slate-950');
+        }
+        if (badge) badge.textContent = 'MODE: MR PASSTHROUGH SPATIAL GRID';
+        if (statusText) statusText.textContent = 'Mixed Reality spatial anchor grid active • Drag to inspect hologram';
+        if (wrap) wrap.style.background = 'radial-gradient(circle at center, rgba(0,245,255,0.16) 0%, rgba(7,12,24,0.92) 100%)';
+        if (coreMesh) {
+          coreMesh.material.color.setHex(0xff2a85);
+          coreMesh.material.emissive.setHex(0x00f5ff);
+        }
+      } else if (mode === 'VR') {
+        if (btnVR) {
+          btnVR.classList.remove('bg-slate-800');
+          btnVR.classList.add('bg-cyan-500', 'text-slate-950');
+        }
+        if (badge) badge.textContent = 'MODE: VR HORIZON IMMERSIVE DOME';
+        if (statusText) statusText.textContent = 'Virtual Reality 360° node orbit active • Drag to look around';
+        if (wrap) wrap.style.background = 'radial-gradient(circle at center, #1e1042 0%, #050510 100%)';
+        if (coreMesh) {
+          coreMesh.material.color.setHex(0xa855f7);
+          coreMesh.material.emissive.setHex(0xff2a85);
+        }
+      } else {
+        if (btn3D) {
+          btn3D.classList.remove('bg-slate-800');
+          btn3D.classList.add('bg-cyan-500', 'text-slate-950');
+        }
+        if (badge) badge.textContent = 'MODE: 3D SPATIAL STAGE';
+        if (statusText) statusText.textContent = 'Drag canvas to rotate • Select any AI row to inspect';
+        if (wrap) wrap.style.background = 'radial-gradient(circle at center, #0e1733 0%, #050811 100%)';
+        if (coreMesh) {
+          coreMesh.material.color.setHex(0x00f5ff);
+          coreMesh.material.emissive.setHex(0x1d4ed8);
+        }
+      }
+
+      if (!silent) {
+        playSfx('mr');
+        speakText(`Switched spatial stage to ${mode} mode.`);
+        saveStateToLocalStorage('Stage Mode');
+      }
+    }
+
+    function playPulseEffect(kind = 'mr') {
+      playSfx(kind);
+      if (coreMesh) {
+        coreMesh.scale.set(1.35, 1.35, 1.35);
+        setTimeout(() => {
+          if (coreMesh) coreMesh.scale.set(1, 1, 1);
+        }, 280);
+      }
+      showToast('Spatial MR/VR pulse emitted.');
+    }
+
+    async function checkWebXrSupport() {
+      const capEl = document.getElementById('xrCapabilityBadge');
+      if (!capEl) return;
+
+      if (!('xr' in navigator) || !navigator.xr) {
+        capEl.textContent = 'WebXR: 3D Fallback Ready';
+        return;
+      }
+
+      try {
+        const [vrOk, arOk] = await Promise.all([
+          navigator.xr.isSessionSupported('immersive-vr').catch(() => false),
+          navigator.xr.isSessionSupported('immersive-ar').catch(() => false)
+        ]);
+        if (vrOk || arOk) {
+          capEl.textContent = `WebXR: VR(${vrOk ? 'Yes' : 'No'}) / AR(${arOk ? 'Yes' : 'No'})`;
+        } else {
+          capEl.textContent = 'WebXR: Headset Not Detected (3D Active)';
+        }
+      } catch (_) {
+        capEl.textContent = 'WebXR: 3D Fallback Active';
+      }
+    }
+
+    async function launchWebXrSession(sessionMode) {
+      playSfx('scan');
+      const label = sessionMode === 'immersive-vr' ? 'VR' : 'MR/AR';
+      if (!('xr' in navigator) || !navigator.xr) {
+        setStageMode(sessionMode === 'immersive-vr' ? 'VR' : 'MR');
+        showToast(`WebXR API not present on this browser/device — switched to interactive ${label} preview stage.`);
+        speakText(`Web X R not detected on this device. Showing interactive ${label} preview.`);
+        return;
+      }
+
+      try {
+        const supported = await navigator.xr.isSessionSupported(sessionMode);
+        if (!supported) {
+          setStageMode(sessionMode === 'immersive-vr' ? 'VR' : 'MR');
+          showToast(`No active ${label} headset/session available — using simulated ${label} stage.`);
+          speakText(`No ${label} headset detected. Using simulated ${label} stage.`);
+          return;
+        }
+        const session = await navigator.xr.requestSession(sessionMode, {
+          optionalFeatures: ['local-floor', 'bounded-floor', 'hand-tracking']
+        });
+        showToast(`WebXR ${label} session started!`);
+        speakText(`Web X R ${label} session started.`);
+        session.addEventListener('end', () => {
+          showToast(`WebXR ${label} session ended.`);
+        });
+      } catch (err) {
+        setStageMode(sessionMode === 'immersive-vr' ? 'VR' : 'MR');
+        showToast(`WebXR ${label} fallback active (${err.message || 'non-XR environment'}).`);
+      }
+    }
+
+    function animateThreeStage(now) {
+      requestAnimationFrame(animateThreeStage);
+      if (!renderer || !scene || !camera) return;
+
+      frameCount++;
+      if (now - lastFrameTime >= 1000) {
+        const fpsEl = document.getElementById('xrFpsCounter');
+        if (fpsEl) fpsEl.textContent = `${frameCount} FPS`;
+        frameCount = 0;
+        lastFrameTime = now;
+      }
+
+      if (!isDragging3D) {
+        targetRot.y += 0.0045;
+      }
+
+      if (coreMesh) {
+        coreMesh.rotation.x += (targetRot.x - coreMesh.rotation.x) * 0.12;
+        coreMesh.rotation.y += (targetRot.y - coreMesh.rotation.y) * 0.12;
+      }
+      if (outerRing) {
+        outerRing.rotation.z += 0.012;
+      }
+      if (particleSystem) {
+        particleSystem.rotation.y -= 0.0015;
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    /* =====================================================================
+       6. INSPECTOR, VOICE CALLOUTS & LINK CLICK TRACKING
+       ===================================================================== */
+    function selectAndInspectClass(classId, speakNow = true) {
+      const item = appState.classes.find((c) => c.id === Number(classId));
+      if (!item) return;
+
+      currentSelectedClassId = item.id;
+      appState.selectedClassId = item.id;
+      saveStateToLocalStorage('Selected');
+
+      document.getElementById('inspectedIdBadge').textContent =
+        `CLASS #${String(item.id).padStart(2, '0')} • ${item.category.toUpperCase()}`;
+      document.getElementById('inspectedPayBadge').textContent =
+        `Est. $${item.estMonthlyUsd}/mo`;
+      document.getElementById('inspectedTitle').textContent = item.name;
+      document.getElementById('inspectedDesc').textContent = item.description;
+      document.getElementById('inspectedToolName').textContent = item.toolTitle;
+      document.getElementById('inspectedUrlText').textContent = item.url;
+      document.getElementById('inspectedModelText').textContent = item.payoutModel;
+
+      const linkEl = document.getElementById('inspectedExternalLink');
+      if (linkEl) {
+        linkEl.href = item.url;
+        linkEl.textContent = `🔗 Open ${item.toolTitle} & Track Visit`;
+      }
+
+      if (coreMesh) {
+        const hueShift = ((item.id * 37) % 360) / 360;
+        coreMesh.material.color.setHSL(hueShift, 0.95, 0.55);
+        coreMesh.scale.set(1.22, 1.22, 1.22);
+        setTimeout(() => {
+          if (coreMesh) coreMesh.scale.set(1, 1, 1);
+        }, 220);
+      }
+
+      playSfx('scan');
+      if (speakNow) {
+        speakText(
+          `Class ${item.id}: ${item.name}. Featured tool: ${item.toolTitle}. Estimated payout: ${item.estMonthlyUsd} dollars per month.`
+        );
+      }
+    }
+
+    function speakSelectedClass() {
+      const item = appState.classes.find((c) => c.id === currentSelectedClassId) || appState.classes[0];
+      if (!item) return;
+      playSfx('chime');
+      speakText(
+        `AI Class ${item.id}, ${item.name}. ${item.description} Payout model: ${item.payoutModel}, estimated ${item.estMonthlyUsd} dollars monthly.`
+      );
+    }
+
+    function handleExternalLinkClick(classId) {
+      const item = appState.classes.find((c) => c.id === Number(classId));
+      if (!item) return;
+      item.visitedCount = (item.visitedCount || 0) + 1;
+      item.lastVisitedAt = new Date().toLocaleTimeString();
+      currentSelectedClassId = item.id;
+      appState.selectedClassId = item.id;
+      saveStateToLocalStorage('Visited Link');
+      playSfx('chime');
+      speakText(`Opening ${item.toolTitle} for ${item.name}.`);
+      renderKpis();
+      renderAiTable();
+    }
+
+    function toggleRowLock(classId) {
+      const item = appState.classes.find((c) => c.id === Number(classId));
+      if (!item) return;
+      item.locked = !item.locked;
+      saveStateToLocalStorage(item.locked ? 'Locked' : 'Unlocked');
+      playSfx(item.locked ? 'lock' : 'unlock');
+      speakText(item.locked ? `Class ${item.id} locked.` : `Class ${item.id} unlocked.`);
+      showToast(`Class #${item.id} (${item.name}) is now ${item.locked ? 'LOCKED' : 'UNLOCKED'}.`);
+      renderKpis();
+      renderAiTable();
+    }
+
+    function updateClassPayoutUsd(classId, rawVal) {
+      const item = appState.classes.find((c) => c.id === Number(classId));
+      if (!item) return;
+      if (item.locked) {
+        showToast(`Class #${item.id} is locked. Unlock it first to edit payout.`);
+        renderAiTable();
+        return;
+      }
+      const num = Math.max(0, Number(rawVal) || 0);
+      item.estMonthlyUsd = num;
+      saveStateToLocalStorage('Payout Edit');
+      playSfx('click');
+      renderKpis();
+    }
+
+    /* =====================================================================
+       7. MY GAMES & GITHUB PAGES REVENUE LEDGER
+       ===================================================================== */
+    function populateGameAiClassSelect() {
+      const sel = document.getElementById('gameAiClassSelect');
+      if (!sel) return;
+      sel.innerHTML = appState.classes
+        .map((c) => `<option value="${c.id}">#${String(c.id).padStart(2, '0')} — ${escapeHtml(c.name)}</option>`)
+        .join('');
+    }
+
+    function handleAddGameSubmit(event) {
+      event.preventDefault();
+      try {
+        const title = document.getElementById('gameTitleInput').value.trim();
+        const aiClassId = Number(document.getElementById('gameAiClassSelect').value) || 1;
+        const payoutSource = document.getElementById('gamePayoutSourceInput').value.trim();
+        const url = document.getElementById('gameUrlInput').value.trim();
+        const earnings = Math.max(0, parseFloat(document.getElementById('gameEarningsInput').value) || 0);
+
+        if (!title || !url) {
+          showToast('Please provide both a game title and URL.');
+          return;
+        }
+
+        const newGame = {
+          id: `game-${Date.now()}`,
+          title,
+          aiClassId,
+          url,
+          payoutSource: payoutSource || 'GitHub Game Revenue',
+          earnings,
+          updatedAt: new Date().toLocaleTimeString()
+        };
+
+        appState.games.unshift(newGame);
+        saveStateToLocalStorage('Game Added');
+        closeModal('addGameModal');
+        document.getElementById('addGameForm').reset();
+
+        renderAll();
+        playSfx('chime');
+        speakText(`Added game ${title} with ${earnings.toFixed(2)} dollars in earnings.`);
+        showToast(`Added "${title}" ($${earnings.toFixed(2)}) to your GitHub games ledger.`);
+      } catch (err) {
+        console.error('Add game error:', err);
+        showToast('Could not save game entry.');
+      }
+    }
+
+    function deleteGameEntry(gameId) {
+      appState.games = appState.games.filter((g) => g.id !== gameId);
+      saveStateToLocalStorage('Game Removed');
+      renderKpis();
+      renderGamesTable();
+      playSfx('lock');
+      showToast('Game entry removed.');
+    }
+
+    function speakGamesSummary() {
+      const total = appState.games.reduce((sum, g) => sum + (Number(g.earnings) || 0), 0);
+      playSfx('chime');
+      speakText(
+        `You have ${appState.games.length} logged games with total recorded earnings of ${total.toFixed(2)} U S dollars.`
+      );
+    }
+
+    function renderGamesTable() {
+      const tbody = document.getElementById('gamesTableBody');
+      if (!tbody) return;
+
+      if (!appState.games.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-6 px-4 text-center text-slate-400">
+              No games logged yet. Click <strong>+ Add Game &amp; Payout</strong> to link your GitHub Pages game and record earnings.
+            </td>
+          </tr>`;
+        return;
+      }
+
+      tbody.innerHTML = appState.games
+        .map((g) => {
+          const aiClass = appState.classes.find((c) => c.id === Number(g.aiClassId));
+          const classLabel = aiClass ? `#${aiClass.id} ${aiClass.name}` : `Class #${g.aiClassId}`;
+          const safeUrl = sanitizeUrl(g.url);
+          return `
+            <tr class="hover:bg-slate-900/70 transition">
+              <td class="py-3 px-3 font-semibold text-white">${escapeHtml(g.title)}</td>
+              <td class="py-3 px-3 text-xs text-cyan-300 font-mono-tech">${escapeHtml(classLabel)}</td>
+              <td class="py-3 px-3">
+                <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" onclick="playSfx('click')"
+                  class="inline-flex items-center gap-1 text-xs font-mono-tech text-fuchsia-300 hover:text-cyan-300 underline break-all">
+                  <span>↗</span>
+                  <span>${escapeHtml(safeUrl)}</span>
+                </a>
+              </td>
+              <td class="py-3 px-3 text-xs text-slate-300">${escapeHtml(g.payoutSource)}</td>
+              <td class="py-3 px-3 text-right font-mono-tech font-bold text-emerald-300">
+                $${Number(g.earnings || 0).toFixed(2)}
+              </td>
+              <td class="py-3 px-3 text-center">
+                <button type="button" onclick="deleteGameEntry('${escapeHtml(g.id)}')"
+                  class="px-2.5 py-1 rounded-lg text-xs bg-rose-950/70 text-rose-200 border border-rose-500/40 hover:bg-rose-800/50 transition cursor-pointer">
+                  Remove
+                </button>
+              </td>
+            </tr>`;
+        })
+        .join('');
+    }
+
+    /* =====================================================================
+       8. RENDERING 100 AI CLASSES TABLE & KPI METRICS
+       ===================================================================== */
+    function renderKpis() {
+      const totalAiMonthly = appState.classes.reduce((sum, c) => sum + (Number(c.estMonthlyUsd) || 0), 0);
+      const totalGamesUsd = appState.games.reduce((sum, g) => sum + (Number(g.earnings) || 0), 0);
+      const totalVisits = appState.classes.reduce((sum, c) => sum + (Number(c.visitedCount) || 0), 0);
+      const lockedCount = appState.classes.filter((c) => Boolean(c.locked)).length;
+
+      document.getElementById('kpiTotalClasses').textContent = '100';
+      document.getElementById('kpiEstAiMonthly').textContent = `$${totalAiMonthly.toLocaleString()}`;
+      document.getElementById('kpiGamesEarnings').textContent = `$${totalGamesUsd.toFixed(2)}`;
+      document.getElementById('kpiGamesCount').textContent = `${appState.games.length} ${appState.games.length === 1 ? 'game' : 'games'}`;
+      document.getElementById('kpiVisitsCount').textContent = String(totalVisits);
+      document.getElementById('kpiLockedCount').textContent = `${lockedCount} locked`;
+    }
+
+    function renderAiTable() {
+      const tbody = document.getElementById('aiMatrixTableBody');
+      if (!tbody) return;
+
+      const query = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+      const catFilter = document.getElementById('categoryFilter')?.value || 'ALL';
+      const lockFilter = document.getElementById('lockFilter')?.value || 'ALL';
+
+      const filtered = appState.classes.filter((item) => {
+        if (catFilter !== 'ALL' && item.category !== catFilter) return false;
+        if (lockFilter === 'LOCKED' && !item.locked) return false;
+        if (lockFilter === 'UNLOCKED' && item.locked) return false;
+        if (lockFilter === 'VISITED' && !(item.visitedCount > 0)) return false;
+
+        if (!query) return true;
+        return (
+          String(item.id).includes(query) ||
+          item.name.toLowerCase().includes(query) ||
+          item.category.toLowerCase().includes(query) ||
+          item.description.toLowerCase().includes(query) ||
+          item.toolTitle.toLowerCase().includes(query) ||
+          item.payoutModel.toLowerCase().includes(query)
+        );
+      });
+
+      const countBadge = document.getElementById('kpiFilteredCount');
+      if (countBadge) {
+        countBadge.textContent = `${filtered.length} shown`;
+      }
+
+      if (!filtered.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="py-8 px-4 text-center text-slate-400">
+              No AI classes match your current search or filter criteria.
+            </td>
+          </tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered
+        .map((item) => {
+          const isSelected = item.id === currentSelectedClassId;
+          const safeUrl = sanitizeUrl(item.url);
+          const rowHighlight = isSelected
+            ? 'bg-cyan-950/35 border-l-4 border-l-cyan-400'
+            : item.locked
+              ? 'bg-slate-900/60'
+              : 'hover:bg-slate-900/65';
+
+          return `
+            <tr class="${rowHighlight} transition">
+              <td class="py-3 px-3 font-mono-tech font-bold text-cyan-300 align-top">
+                #${String(item.id).padStart(2, '0')}
+              </td>
+
+              <td class="py-3 px-3 align-top">
+                <div class="font-bold text-white flex items-center gap-1.5">
+                  <span>${escapeHtml(item.name)}</span>
+                  ${item.locked ? '<span title="Locked" class="text-xs text-rose-400">🔒</span>' : ''}
+                </div>
+                <span class="inline-block mt-1 text-[11px] font-mono-tech px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-300 border border-purple-400/30">
+                  ${escapeHtml(item.category)}
+                </span>
+                ${item.visitedCount > 0 ? `
+                  <div class="mt-1 text-[11px] font-mono-tech text-emerald-300">
+                    Visited ${item.visitedCount}x ${item.lastVisitedAt ? `(${escapeHtml(item.lastVisitedAt)})` : ''}
+                  </div>` : ''}
+              </td>
+
+              <td class="py-3 px-3 text-xs text-slate-300 leading-relaxed align-top">
+                ${escapeHtml(item.description)}
+              </td>
+
+              <td class="py-3 px-3 align-top">
+                <div class="text-[11px] text-amber-300 font-medium mb-1">
+                  ${escapeHtml(item.payoutModel)}
+                </div>
+                <div class="flex items-center gap-1">
+                  <span class="text-xs font-mono-tech text-emerald-300">$</span>
+                  <input type="number" min="0" step="10" value="${Number(item.estMonthlyUsd || 0)}"
+                    ${item.locked ? 'disabled' : ''}
+                    onchange="updateClassPayoutUsd(${item.id}, this.value)"
+                    aria-label="Monthly payout estimate in USD for ${escapeHtml(item.name)}"
+                    class="w-24 px-2 py-1 rounded-lg bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none text-xs font-mono-tech text-emerald-300 disabled:opacity-50" />
+                  <span class="text-[11px] text-slate-400">/mo</span>
+                </div>
+              </td>
+
+              <td class="py-3 px-3 align-top">
+                <div class="flex flex-col gap-1.5">
+                  <a href="${safeUrl}" target="_blank" rel="noopener noreferrer"
+                    onclick="handleExternalLinkClick(${item.id})"
+                    class="btn-rainbow w-full text-center px-3 py-2 rounded-xl text-xs font-extrabold inline-flex items-center justify-center gap-1.5">
+                    <span>🔗</span>
+                    <span>${escapeHtml(item.toolTitle)}</span>
+                    <span>↗</span>
+                  </a>
+
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="selectAndInspectClass(${item.id}, true)"
+                      class="flex-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-800 text-cyan-200 border border-cyan-500/35 hover:bg-cyan-500/15 transition cursor-pointer">
+                      🗣️ Speak &amp; MR/VR
+                    </button>
+
+                    <button type="button" onclick="toggleRowLock(${item.id})"
+                      class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold ${
+                        item.locked
+                          ? 'bg-rose-950/80 text-rose-200 border border-rose-400/50 hover:bg-rose-900/60'
+                          : 'bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700'
+                      } transition cursor-pointer">
+                      ${item.locked ? '🔓 Unlock' : '🔒 Lock'}
+                    </button>
+                  </div>
+                </div>
+              </td>
+            </tr>`;
+        })
+        .join('');
+    }
+
+    function renderAll() {
+      populateGameAiClassSelect();
+      renderKpis();
+      renderGamesTable();
+      renderAiTable();
+      selectAndInspectClass(currentSelectedClassId, false);
+    }
+
+    /* =====================================================================
+       9. EXPORT (JSON / CSV), MODALS, TOAST & CLOCK
+       ===================================================================== */
+    function exportMatrixJson() {
+      try {
+        const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+        downloadBlob(blob, '100-ai-classes-games-revenue-matrix.json');
+        playSfx('chime');
+        showToast('Exported JSON backup.');
+      } catch (err) {
+        console.error('JSON export error:', err);
+        showToast('Failed exporting JSON.');
+      }
+    }
+
+    function exportMatrixCsv() {
+      try {
+        const headers = ['ID', 'AI Class', 'Category', 'Tool Title', 'URL', 'Payout Model', 'Est Monthly USD', 'Locked', 'Visits'];
+        const rows = appState.classes.map((c) => [
+          c.id,
+          csvCell(c.name),
+          csvCell(c.category),
+          csvCell(c.toolTitle),
+          csvCell(c.url),
+          csvCell(c.payoutModel),
+          c.estMonthlyUsd,
+          c.locked ? 'YES' : 'NO',
+          c.visitedCount || 0
+        ]);
+        const csvContent = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        downloadBlob(blob, '100-ai-classes-revenue-matrix.csv');
+        playSfx('chime');
+        showToast('Exported CSV spreadsheet.');
+      } catch (err) {
+        console.error('CSV export error:', err);
+        showToast('Failed exporting CSV.');
+      }
+    }
+
+    function csvCell(val) {
+      const str = String(val ?? '').replace(/"/g, '""');
+      return `"${str}"`;
+    }
+
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      playSfx('click');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+      playSfx('click');
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      const textEl = document.getElementById('toastMessage');
+      if (!toast || !textEl) return;
+      textEl.textContent = msg;
+      toast.classList.remove('hidden');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3400);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function sanitizeUrl(url) {
+      const trimmed = String(url || '').trim();
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return 'https://pages.github.com';
+    }
+
+    function startLiveClock() {
+      const clockEl = document.getElementById('liveClock');
+      const tick = () => {
+        if (clockEl) clockEl.textContent = new Date().toLocaleTimeString();
+      };
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    /* =====================================================================
+       10. INITIALIZATION ON WINDOW LOAD
+       ===================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadStateFromLocalStorage();
+      updateAudioButtonsUI();
+      startLiveClock();
+      renderAll();
+      initThreeStage();
+    });
+  </script>
+</body>
+</html>
